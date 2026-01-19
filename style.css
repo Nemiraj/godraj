@@ -1,0 +1,174 @@
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* HEADER */
+.fixed_header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 999;
+    padding: 15px 0;
+    background: #fff;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, .1);
+    transition: .3s;
+}
+
+.pt_logo {
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    width: 50px;
+    transform: translateY(-50%);
+    display: none;
+}
+
+@media (min-width:1400px) {
+    .pt_logo {
+        display: block
+    }
+}
+
+/* NAV */
+#mainNav ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link-custom {
+    text-decoration: none;
+    color: #333;
+    font: 500 15px;
+    text-transform: uppercase;
+    transition: color .3s;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color: #d94848;
+}
+
+.head-call {
+    background: #d94848;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font: 600 14px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.head-call:hover {
+    background: #333;
+}
+
+/* HIDDEN DESKTOP */
+.closebt,
+.logo_panel,
+.layer {
+    display: none;
+}
+
+/* MOBILE MENU */
+@media (max-width:991px) {
+    .main-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        padding: 20px;
+        background: #fff;
+        z-index: 9999;
+        transition: .4s cubic-bezier(.77, 0, .175, 1);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, .1);
+        overflow-y: auto;
+    }
+
+    .main-menu.active {
+        right: 0
+    }
+
+    #mainNav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 20px;
+    }
+
+    #mainNav li {
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .logo_panel {
+        display: block;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .closebt {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 2rem;
+        color: #333;
+    }
+
+    .layer {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .6);
+        z-index: 9998;
+    }
+
+    .layer.active {
+        display: block
+    }
+}
+
+/* HAMBURGER */
+.hamburger_2 {
+    cursor: pointer;
+    padding: 10px
+}
+
+.hamburger__box {
+    width: 30px;
+    height: 24px;
+    position: relative;
+}
+
+.hamburger__inner,
+.hamburger__inner::before,
+.hamburger__inner::after {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #333;
+    border-radius: 4px;
+}
+
+.hamburger__inner {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hamburger__inner::before,
+.hamburger__inner::after {
+    content: "";
+}
+
+.hamburger__inner::before {
+    top: -10px
+}
+
+.hamburger__inner::after {
+    top: 10px
+}
